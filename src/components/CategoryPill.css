@@ -1,0 +1,43 @@
+.category-pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  color: var(--text-muted);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.category-pill::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent);
+  transform: translateX(-101%);
+  transition: transform var(--transition);
+}
+
+.category-pill:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+}
+
+.category-pill:hover::after {
+  transform: translateX(0);
+}
+
+.category-pill.active {
+  color: var(--text-primary);
+  background-color: var(--accent-glow);
+  border-color: var(--accent);
+}
+
+.category-pill.active::after {
+  transform: translateX(0);
+}
